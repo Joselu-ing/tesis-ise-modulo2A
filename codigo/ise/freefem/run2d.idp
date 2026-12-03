@@ -1,0 +1,1 @@
+int lat = 0; int nfr = 2; real[int] fr = [0.050000, 3.000000]; int nfc = 1; real[int] fcampo = [3.000000]; string pref = "prueba";

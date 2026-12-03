@@ -1,0 +1,10 @@
+// Opciones del modelo 3D. Caso de la tesis: '3D con relleno' (relleno compactado con G_relleno = 0.5 G).
+// Para el estrato sin relleno use: archivo = "mallas/estrato_h050.msh", Df = 2.3 y los centros de mallas/estrato_h050.json.
+string archivo = "mallas/rellenoZ_h050.msh";
+string salida = "K3d_rellenoZ_h050.txt";
+real Ey = 13444.317071, nu = 0.3, Df = 0.0;   // tf/m2; Df según la malla (ver el .json de la malla)
+int nz = 16;
+real[int] XC = [0.0, 4.2, 8.4, 12.6, 16.8, 21.0, 23.0, 0.0, 8.4, 21.0, 0.0, 4.2, 8.4, 12.6, 16.8, 21.0];   // centros de zapata (m)
+real[int] YC = [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 7.1, 7.1, 7.1, 11.2, 11.2, 11.2, 11.2, 11.2, 11.2];
+int[int] LZ = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115];   // etiquetas de los fondos de zapata en la malla
+real rG = 0.5;   // G_relleno / G_suelo (región 2 de la malla)

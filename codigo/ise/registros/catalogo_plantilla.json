@@ -1,0 +1,9 @@
+[
+ {"id": "R1", "sismo": "Lima", "fecha": "1966-10-17", "Mw": 8.1, "estacion": "Parque de la Reserva", "archivo": "NOMBRE_DEL_ARCHIVO_1966.txt"},
+ {"id": "R2", "sismo": "Áncash", "fecha": "1970-05-31", "Mw": 7.9, "estacion": "Parque de la Reserva", "archivo": "NOMBRE_DEL_ARCHIVO_1970.txt"},
+ {"id": "R3", "sismo": "Lima", "fecha": "1974-10-03", "Mw": 8.1, "estacion": "Parque de la Reserva", "archivo": "NOMBRE_DEL_ARCHIVO_1974a.txt"},
+ {"id": "R4", "sismo": "Lima", "fecha": "1974-11-09", "Mw": 7.2, "estacion": "La Molina", "archivo": "NOMBRE_DEL_ARCHIVO_1974b.txt"},
+ {"id": "R5", "sismo": "Arequipa (Atico)", "fecha": "2001-06-23", "Mw": 8.4, "estacion": "Moquegua (MOQ)", "archivo": "NOMBRE_DEL_ARCHIVO_2001.txt"},
+ {"id": "R6", "sismo": "Pisco", "fecha": "2007-08-15", "Mw": 8.0, "estacion": "Ica (ICA2)", "archivo": "NOMBRE_DEL_ARCHIVO_2007.txt"},
+ {"id": "R7", "sismo": "Loreto (Lagunas)", "fecha": "2019-05-26", "Mw": 8.0, "estacion": "POR DEFINIR", "archivos": ["COMP_EW.txt", "COMP_NS.txt"]}
+]

@@ -1,0 +1,316 @@
+{
+ "2N": {
+  "pushover": {
+   "X_rigida": {
+    "T1": 0.3651852694652411,
+    "Ke": 5587.5885945079035,
+    "Vy": 282.5395223321408,
+    "Vmax": 309.31417517609606,
+    "du": 0.1600586950656834,
+    "mu": 3.165370039627527
+   },
+   "X_ise": {
+    "T1": 0.46543339619535423,
+    "Ke": 4437.91295066651,
+    "Vy": 263.96026137646,
+    "Vmax": 310.1608398094164,
+    "du": 0.19812339559703038,
+    "mu": 3.3310104277253054
+   },
+   "Y_rigida": {
+    "T1": 0.3677098421741637,
+    "Ke": 5360.714333961366,
+    "Vy": 259.09486936153326,
+    "Vmax": 316.059145741009,
+    "du": 0.1409267927176201,
+    "mu": 2.9157979068523754
+   },
+   "Y_ise": {
+    "T1": 0.4913067233259489,
+    "Ke": 3897.353224490616,
+    "Vy": 251.17775981622782,
+    "Vmax": 323.62658398180827,
+    "du": 0.18437996585296712,
+    "mu": 2.860897616788542
+   }
+  },
+  "desempeno": {
+   "Y_rigida": {
+    "SE": {
+     "ATC-40": {
+      "droof": 0.03872839449999395,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "FEMA 440": {
+      "droof": 0.03469769191034965,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "ASCE 41-23": {
+      "droof": 0.027689097738213382,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     }
+    },
+    "DE": {
+     "ATC-40": {
+      "droof": 0.05550783938861476,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "FEMA 440": {
+      "droof": 0.07452813156480953,
+      "nivel": "Control de da\u00f1o"
+     },
+     "ASCE 41-23": {
+      "droof": 0.058285030493240894,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     }
+    },
+    "ME": {
+     "ATC-40": {
+      "droof": 0.0793583915291794,
+      "nivel": "Control de da\u00f1o"
+     },
+     "FEMA 440": {
+      "droof": 0.09529749177609018,
+      "nivel": "Control de da\u00f1o"
+     },
+     "ASCE 41-23": {
+      "droof": 0.07483266144893988,
+      "nivel": "Control de da\u00f1o"
+     }
+    }
+   },
+   "Y_ise": {
+    "SE": {
+     "ATC-40": {
+      "droof": 0.04584766267437966,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "FEMA 440": {
+      "droof": 0.04422594020679755,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "ASCE 41-23": {
+      "droof": 0.04162586945917568,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     }
+    },
+    "DE": {
+     "ATC-40": {
+      "droof": 0.07299849086959609,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "FEMA 440": {
+      "droof": 0.08785829442923003,
+      "nivel": "Control de da\u00f1o"
+     },
+     "ASCE 41-23": {
+      "droof": 0.08595981424043986,
+      "nivel": "Control de da\u00f1o"
+     }
+    },
+    "ME": {
+     "ATC-40": {
+      "droof": 0.09500794893395885,
+      "nivel": "Control de da\u00f1o"
+     },
+     "FEMA 440": {
+      "droof": 0.11015553162572013,
+      "nivel": "Control de da\u00f1o"
+     },
+     "ASCE 41-23": {
+      "droof": 0.10928644056575312,
+      "nivel": "Control de da\u00f1o"
+     }
+    }
+   }
+  },
+  "zapatas": {
+   "dif": {
+    "q_serv": 0.0,
+    "FS_desl": 0.0,
+    "q_sis": 0.0,
+    "DC_grav": 0.004890191004261579
+   },
+   "estado_igual": 16
+  },
+  "giros": {
+   "X_DE": {
+    "coinciden": 16,
+    "total": 16,
+    "dif_theta": 0.03561520123948869
+   },
+   "X_ME": {
+    "coinciden": 16,
+    "total": 16,
+    "dif_theta": 0.09181287722475107
+   },
+   "Y_DE": {
+    "coinciden": 16,
+    "total": 16,
+    "dif_theta": 0.02007126160640549
+   },
+   "Y_ME": {
+    "coinciden": 16,
+    "total": 16,
+    "dif_theta": 0.018339546890133285
+   }
+  }
+ },
+ "3N": {
+  "pushover": {
+   "X_rigida": {
+    "T1": 0.4429414459744637,
+    "Ke": 4798.167274277312,
+    "Vy": 247.1927687153517,
+    "Vmax": 304.689397086789,
+    "du": 0.17809982718917092,
+    "mu": 3.4570297780739785
+   },
+   "X_ise": {
+    "T1": 0.5566184822439312,
+    "Ke": 3636.5844455125966,
+    "Vy": 258.7482481050837,
+    "Vmax": 315.6118275786037,
+    "du": 0.27615297868399924,
+    "mu": 3.8811997152396276
+   },
+   "Y_rigida": {
+    "T1": 0.4493868698606567,
+    "Ke": 4750.76567603848,
+    "Vy": 229.98430469997038,
+    "Vmax": 305.5318758522268,
+    "du": 0.1567266074807812,
+    "mu": 3.2374878290629145
+   },
+   "Y_ise": {
+    "T1": 0.5934554329425994,
+    "Ke": 3467.528059463314,
+    "Vy": 226.08227881828543,
+    "Vmax": 316.8250127420595,
+    "du": 0.2100947764992905,
+    "mu": 3.222320371440992
+   }
+  },
+  "desempeno": {
+   "Y_rigida": {
+    "SE": {
+     "ATC-40": {
+      "droof": 0.053345421355602315,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "FEMA 440": {
+      "droof": 0.047505328577694454,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "ASCE 41-23": {
+      "droof": 0.0444179379712511,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     }
+    },
+    "DE": {
+     "ATC-40": {
+      "droof": 0.08220838546313693,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "FEMA 440": {
+      "droof": 0.09584804640796611,
+      "nivel": "Control de da\u00f1o"
+     },
+     "ASCE 41-23": {
+      "droof": 0.09321530132960414,
+      "nivel": "Control de da\u00f1o"
+     }
+    },
+    "ME": {
+     "ATC-40": {
+      "droof": 0.10730948969759008,
+      "nivel": "Control de da\u00f1o"
+     },
+     "FEMA 440": {
+      "droof": 0.12388764449413543,
+      "nivel": "Control de da\u00f1o"
+     },
+     "ASCE 41-23": {
+      "droof": 0.11957116561403683,
+      "nivel": "Control de da\u00f1o"
+     }
+    }
+   },
+   "Y_ise": {
+    "SE": {
+     "ATC-40": {
+      "droof": 0.06015808781531594,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "FEMA 440": {
+      "droof": 0.05515132084393494,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     },
+     "ASCE 41-23": {
+      "droof": 0.05294718494560498,
+      "nivel": "Ocupaci\u00f3n inmediata"
+     }
+    },
+    "DE": {
+     "ATC-40": {
+      "droof": 0.09474478310987146,
+      "nivel": "Control de da\u00f1o"
+     },
+     "FEMA 440": {
+      "droof": 0.11010394249871602,
+      "nivel": "Control de da\u00f1o"
+     },
+     "ASCE 41-23": {
+      "droof": 0.10850801170831252,
+      "nivel": "Control de da\u00f1o"
+     }
+    },
+    "ME": {
+     "ATC-40": {
+      "droof": 0.1227362708719283,
+      "nivel": "Control de da\u00f1o"
+     },
+     "FEMA 440": {
+      "droof": 0.14098711927929478,
+      "nivel": "Control de da\u00f1o"
+     },
+     "ASCE 41-23": {
+      "droof": 0.13726854077107972,
+      "nivel": "Control de da\u00f1o"
+     }
+    }
+   }
+  },
+  "zapatas": {
+   "dif": {
+    "q_serv": 0.0,
+    "FS_desl": 0.0,
+    "q_sis": 0.0,
+    "DC_grav": 0.004890191004261801
+   },
+   "estado_igual": 16
+  },
+  "giros": {
+   "X_DE": {
+    "coinciden": 15,
+    "total": 16,
+    "dif_theta": 0.02594512269208682
+   },
+   "X_ME": {
+    "coinciden": 16,
+    "total": 16,
+    "dif_theta": 0.06918383585555832
+   },
+   "Y_DE": {
+    "coinciden": 16,
+    "total": 16,
+    "dif_theta": 0.010484341189915147
+   },
+   "Y_ME": {
+    "coinciden": 16,
+    "total": 16,
+    "dif_theta": 0.009980616773014095
+   }
+  }
+ }
+}

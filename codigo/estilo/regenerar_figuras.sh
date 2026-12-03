@@ -1,0 +1,20 @@
+#!/bin/bash
+# Regenera todas las figuras de la tesis con el estilo común (observación 19).
+# Uso: bash codigo/estilo/regenerar_figuras.sh   (desde la raíz del anexo digital)
+R=$(cd "$(dirname "$0")/../.." && pwd)
+export PYTHONPATH="$R/codigo/estilo"
+export FIG_ANCHO_CM_mac_2n_3n=9 FIG_ANCHO_CM_val_3n_mac=9 FIG_ANCHO_CM_fig_perfil_vs_masw04=8.3
+export FIG_ANCHO_CM_flujo_pushover=14.3 FIG_ANCHO_CM_derivas_desempeno=14.3 FIG_ANCHO_CM_fig_momento_curvatura=13.8
+export FIG_ANCHO_CM_fig_comparacion_antecedentes=13.5
+for n in atc40 fema440 asce41 derivas; do export FIG_ANCHO_CM_fig_metodo_${n}_ff3d_3N_DE=12.8; done
+correr() { (cd "$R/$1" && echo "== $1/$2" && timeout 1800 python3 $2 "${@:3}" > "/tmp/fig_$2.log" 2>&1; echo "   salida $?"; grep "aviso estilo" "/tmp/fig_$2.log"); }
+correr codigo/run_s2 figuras_cap3.py
+correr codigo/acero fig_armado.py
+correr codigo/acero fig_elev.py
+for s in calibracion.py fig_resortes.py etabs_salidas.py fig_eventos.py fig_desempeno.py fig_po2d.py fig_flujo.py \
+         fig_registros.py fig_sens_refuerzo.py fig_th_registros.py fig_metodos.py _fig_hib.py fig_freefem.py \
+         fig_ff_respuesta.py ise_teoria.py; do correr codigo/ise $s; done
+correr codigo/ise ise_post.py malla bulbo campo cin iner env po
+for s in fig_ajuste_2N.py fig_cabeceo.py fig_giros_asce41.py fig_zapatas_planta.py; do correr codigo/zap $s; done
+for s in graficos_rotulas.py graficos_cortante.py graficos_efecto_ise.py graficos_perfil_vs.py graficos_antecedentes.py; do
+  correr analisis_complementarios $s; done

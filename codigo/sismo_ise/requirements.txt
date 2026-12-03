@@ -1,0 +1,8 @@
+openseespy>=3.5
+numpy
+pandas
+matplotlib
+openpyxl
+shapely     # etapa 3: perímetro de punzonamiento
+plotly      # opcional: gráficos interactivos
+nbformat    # opcional: regenerar los cuadernos

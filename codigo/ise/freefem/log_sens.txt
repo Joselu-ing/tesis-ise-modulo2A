@@ -1,0 +1,84 @@
+init MUMPS_SEQ: MPI_Init
+nv = 8011  nt = 37633
+ndof = 172461
+modo 0
+modo 12
+modo 24
+modo 36
+modo 48
+modo 60
+modo 72
+modo 84
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating
+init MUMPS_SEQ: MPI_Init
+nv = 1456  nt = 6332
+ndof = 30126
+modo 0
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating
+init MUMPS_SEQ: MPI_Init
+nv = 1684  nt = 7463
+ndof = 35151
+modo 0
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating
+init MUMPS_SEQ: MPI_Init
+nv = 1928  nt = 8767
+ndof = 40701
+modo 0
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating
+init MUMPS_SEQ: MPI_Init
+nv = 2396  nt = 11172
+ndof = 51222
+modo 0
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating
+init MUMPS_SEQ: MPI_Init
+nv = 3342  nt = 16022
+ndof = 72396
+modo 0
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating
+init MUMPS_SEQ: MPI_Init
+nv = 4686  nt = 22617
+ndof = 101865
+modo 0
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating
+init MUMPS_SEQ: MPI_Init
+nv = 7841  nt = 36475
+ndof = 168099
+modo 0
+modo 12
+modo 24
+modo 36
+modo 48
+modo 60
+modo 72
+modo 84
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating
+init MUMPS_SEQ: MPI_Init
+nv = 8289  nt = 38942
+ndof = 178407
+modo 0
+modo 12
+modo 24
+modo 36
+modo 48
+modo 60
+modo 72
+modo 84
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating

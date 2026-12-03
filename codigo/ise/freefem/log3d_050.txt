@@ -1,0 +1,14 @@
+init MUMPS_SEQ: MPI_Init
+nv = 6905  nt = 30920
+ndof = 145386
+modo 0
+modo 12
+modo 24
+modo 36
+modo 48
+modo 60
+modo 72
+modo 84
+close  MUMPS_SEQ: MPI_Finalize
+ 
+Process 0 Terminating

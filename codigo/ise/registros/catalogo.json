@@ -1,0 +1,9 @@
+[
+ {"id": "R1", "sismo": "Lima", "fecha": "1966-10-17", "Mw": 8.1, "prof_km": 24, "estacion": "Parque de la Reserva (PRQ)", "archivo": "PRQ_19661017164100.txt", "componentes": ["EW", "NS"]},
+ {"id": "R2", "sismo": "Áncash", "fecha": "1970-05-31", "Mw": 7.9, "prof_km": 64, "estacion": "Parque de la Reserva (PRQ)", "archivo": "PRQ_19700531152300.txt", "componentes": ["EW", "NS"]},
+ {"id": "R3", "sismo": "Lima", "fecha": "1974-10-03", "Mw": 8.1, "prof_km": 13, "estacion": "Parque de la Reserva (PRQ)", "archivo": "PRQ_19741003092100.txt", "componentes": ["EW", "NS"]},
+ {"id": "R4", "sismo": "Arequipa (Atico)", "fecha": "2001-06-23", "Mw": 8.4, "prof_km": 33, "estacion": "Moquegua (MOQ001)", "archivo": "MOQ001_20010623153300.txt", "componentes": ["EW", "NS"]},
+ {"id": "R5", "sismo": "Tarapacá (intraplaca)", "fecha": "2005-06-13", "Mw": 7.8, "prof_km": 146, "estacion": "Tacna (UPTAC)", "archivo": "UPTAC_20050613174454.txt", "componentes": ["EW", "NS"]},
+ {"id": "R6", "sismo": "Pisco", "fecha": "2007-08-15", "Mw": 8.0, "prof_km": 40, "estacion": "Ica (ICA002)", "archivo": "ICA002_20070815184058.txt", "componentes": ["EW", "NS"]},
+ {"id": "R7", "sismo": "Pisco", "fecha": "2007-08-15", "Mw": 8.0, "prof_km": 40, "estacion": "Callao (CAL001)", "archivo": "CAL001_20070815184058.txt", "componentes": ["EW", "NS"]}
+]
