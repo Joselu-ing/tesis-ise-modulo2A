@@ -156,6 +156,7 @@ corresponden a esa versión de la tesis.
 | Rótulas concentradas con el formato de las figuras de fibras (Figuras 4.10 y 4.11) | `etabs_deformada_v2.py` | `ise/` |
 | Verificación lineal E.030 del encamisado (E1, E12, E123) | `encam/gen.py`, `encam/run.py` | `run_s2/` |
 | Referencia de validación de `sismo_ise` con los resultados actuales | `validacion/crear_referencia_etapas23.py` | `sismo_ise/` |
+| PDF con el código fuente completo (`CODIGO_FUENTE_COMPLETO.pdf`) | `generar_codigo_pdf.py` (desde la raíz: `python codigo/generar_codigo_pdf.py`) | `codigo/` |
 
 Estilo de las figuras: `estilo_div/` combina el estilo común con la división en paneles, y `solo_color/` cambia solo
 los colores (azul oscuro y rojo oscuro) sin modificar tipografía, tamaño ni composición. En la tesis se usó el estilo
