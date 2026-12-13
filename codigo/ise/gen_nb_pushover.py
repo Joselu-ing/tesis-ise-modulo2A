@@ -11,7 +11,7 @@ misma geometría, zonas rígidas, diafragma rígido, masas y cargas. Se cambian 
    concreto confinado de Mander (Concrete02), acero Steel02, resistencias esperadas de la ASCE 41-23 (f'c×1.5, fy×1.25),
    cortante y torsión elásticos.
 2. **Base**: empotrada (C1, C3) o sobre **resortes de cimentación** de la ASCE 41-23 (Figura 8-2, Pais y Kausel) en las 16 zapatas
-   aisladas (C2, C4), con Vs = 196 m/s (MASW-04), G/G0 = 0.80 y factores de empotramiento Df = 2.30 m. Límites ×0.5 y ×2.
+   aisladas (C2, C4), con Vs = 196 m/s (MASW-04), G/G0 = 0.80 y factores de empotramiento Df = 2.40 m. Límites ×0.5 y ×2.
 3. **Gravedad del pushover**: CM + 0.25 CV.
 
 Estado último: primera fibra del núcleo confinado que llega a εcu de Mander, acero a 0.05 o caída al 80 % de Vmax.

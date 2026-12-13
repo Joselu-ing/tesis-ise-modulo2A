@@ -1,0 +1,11 @@
+OK m3d/K3d_rellenoZ_h050.txt 186s
+OK m3d/K3d_h050.txt 170s
+OK m3d/K3d_relleno_h050.txt 166s
+OK m3d/K3d_rellenoZ25_h050.txt 184s
+OK m3d/K3d_rellenoZ_H15_h050.txt 158s
+FALLO m3d/K3d_rellenoZ_H45_h050.txt 141s
+init MUMPS_SEQ: MPI_Init
+ 
+OK m3d/K3d_rellenoZ_estratos_h050.txt 184s
+OK m3d/K3d_rellenoZ_unif_h050.txt 169s
+Process 0 Terminating

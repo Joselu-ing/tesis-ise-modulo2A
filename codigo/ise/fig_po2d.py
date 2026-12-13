@@ -10,7 +10,7 @@ try:
 except Exception: pass
 R = {f.split("/")[-1][:-4]: pickle.load(open(f, "rb")) for f in glob.glob("res2d/*.pkl")}
 AZ, NA = "#0072B2", "#D55E00"
-fig, axs = plt.subplots(2, 2, figsize=(16 / 2.54, 12.5 / 2.54), sharey=True)
+fig, axs = plt.subplots(2, 2, figsize=(16 / 2.54, 12.5 / 2.54), sharey=True, layout="constrained")
 for j, dr in enumerate(("X", "Y")):
     for i, (cr, ci, tit) in enumerate((("C1", "C2", "2 niveles (actual)"), ("C3", "C4", "3 niveles (+1 nivel)"))):
         ax = axs[j, i]; k = lambda c: f"{c}_{dr}"

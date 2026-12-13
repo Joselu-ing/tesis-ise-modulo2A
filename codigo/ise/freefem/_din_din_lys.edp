@@ -66,7 +66,10 @@ for (int ifr = 0; ifr < nfr; ifr++) {
       complex[int] f0 = fin0(0, VH);
       complex[int] r = A0*uf[]; r -= f0;
       for (int m = 0; m < nmod; m++) { complex[int] p = r .* U[m][]; R(m) = p.sum; }
-      uff = uf(xL + 15, 0.); wff = wf(xL + 15, 0.);
+      // campo libre verdadero (sin restricciones de zapata): u_sup en la superficie lejos de las excavaciones
+      matrix<complex> Af = a0(VH, VH, solver=UMFPACK);
+      VH<complex> [ul, wl]; ul[] = Af^-1*f0;
+      uff = ul(xL + 15, 0.); wff = wl(xL + 15, 0.);
       // campos para figuras
       for (int ic = 0; ic < nfc; ic++) if (abs(fr[ifr] - fcampo[ic]) < 1e-6) {
         // campo total con zapatas libres sin masa: u = uf + sum d_m U_m, d = -K^-1 R

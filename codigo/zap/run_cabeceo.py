@@ -2,7 +2,7 @@
 import sys, pickle, warnings, numpy as np; warnings.filterwarnings("ignore")
 sys.path.insert(0, "../ise"); import openseespy.opensees as ops, edificio2d as E, pushover2d as P2
 n, d = int(sys.argv[1]), sys.argv[2]
-E.WINKLER = dict(qc=3 * 29.8, gs=1.65, gc=2.4, H=0.60, Df=2.30, n=12)
+E.WINKLER = dict(qc=3 * 29.8, gs=1.65, gc=2.4, H=0.60, Df=2.40, n=12)
 HIST = []; orig = E._estado_rotulas
 def zap(info):
     out = []

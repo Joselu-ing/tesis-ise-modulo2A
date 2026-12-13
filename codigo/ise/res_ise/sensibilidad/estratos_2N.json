@@ -1,1 +1,1 @@
-{"nombre": "estratos", "param": "perfil del suelo", "valor": "MASW-04 en tres estratos", "n": 2, "T": 0.4335244290217263, "u": 0.07396295313518154, "drift": [0.009262509284342224, 0.0075145337101635585], "drift_est": [0.008916090869891286, 0.007514437637068738], "ok": true, "seg": 52}
+{"nombre": "estratos", "param": "perfil del suelo", "valor": "MASW-04 en tres estratos", "n": 2, "T": 0.4086742625580697, "u": 0.07531276807983474, "drift": [0.00941337997911949, 0.007724343701995398], "drift_est": [0.009053451588366321, 0.007724227040795403], "ok": true, "seg": 88}

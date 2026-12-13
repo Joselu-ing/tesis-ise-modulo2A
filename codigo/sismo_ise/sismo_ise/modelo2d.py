@@ -40,7 +40,8 @@ def datos_3d(datos):
     for k, lc in enumerate(datos["FUENTE_MASA"], 1):
         mod = modelo3d.construir(datos)
         if out is None:
-            out = dict(PROP=mod["PROP"], Ec=mod["Ec"], Gc=mod["Gc"], masa={p: mod["W_PISO"][p] / g for p in mod["NIV"][1:]},
+            _Ece = 15000 * math.sqrt(datos["FC"] * datos["NL"]["K_FC"]) * 10   # EcE con f'ce (ASCE 41-23)
+            out = dict(PROP=mod["PROP"], Ec=_Ece, Gc=mod["Gc"] * _Ece / mod["Ec"], masa={p: mod["W_PISO"][p] / g for p in mod["NIV"][1:]},
                        W=sum(mod["W_PISO"].values()))
         for j in range(1, 50):
             if j == k: continue

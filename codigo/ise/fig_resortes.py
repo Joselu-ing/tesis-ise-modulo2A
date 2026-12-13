@@ -34,7 +34,7 @@ for x in np.arange(-1.5, 1.6, 0.25): ax.plot([x, x - 0.15], [0, 0.12], color="0.
 ax.add_patch(Rectangle((-0.8, -2.3), 1.6, 0.6, fc="0.75", ec="0.2", lw=1))      # zapata
 ax.add_patch(Rectangle((-0.15, -1.7), 0.3, 1.9, fc="0.85", ec="0.2", lw=1))     # columna
 ax.annotate("", xy=(1.15, 0), xytext=(1.15, -2.3), arrowprops=dict(arrowstyle="<->", lw=0.8))
-ax.text(1.22, -1.15, "D = 2.30 m", fontsize=7, va="center")
+ax.text(1.22, -1.15, "D = 2.40 m", fontsize=7, va="center")
 ax.annotate("", xy=(-0.8, -1.55), xytext=(-0.15, -1.55), arrowprops=dict(arrowstyle="<-", lw=0.8))
 ax.annotate("", xy=(0.15, -1.55), xytext=(0.8, -1.55), arrowprops=dict(arrowstyle="->", lw=0.8))
 ax.text(-0.5, -1.45, "B o L", fontsize=7, ha="center")

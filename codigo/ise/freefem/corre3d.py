@@ -12,7 +12,7 @@ def correr(malla, salida, timeout=5000, rG=1.0):
     open(os.path.join(AQ, "_run3d.idp"), "w").write(idp)
     src = open(os.path.join(AQ, "estatico3d.edp")).read().replace("on(LZ, u=0, v=0, w=0)", "on(" + labs + ", u=0, v=0, w=0)")
     open(os.path.join(AQ, "_est3d.edp"), "w").write(src)
-    r = subprocess.run(["FreeFem++", "-nw", "-v", "0", "_est3d.edp"], cwd=AQ, capture_output=True, text=True, timeout=timeout)
+    r = subprocess.run(["FreeFem++-nw", "-v", "0", "_est3d.edp"], cwd=AQ, capture_output=True, text=True, timeout=timeout)
     print(r.stdout[-2000:], r.stderr[-2000:])
 if __name__ == "__main__":
     correr(sys.argv[1], sys.argv[2], rG=float(sys.argv[3]) if len(sys.argv) > 3 else 1.0)

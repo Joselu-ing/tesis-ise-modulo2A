@@ -75,7 +75,7 @@ def fig_malla(n=3, dir_p="Y"):
                  fontsize=9.5, loc="left")
     dibujar_malla(az, xs, zs, filas, lw=0.3, lim=(-3, 14.5, -8))
     az.set_xlim(-3, 14.5); az.set_ylim(-8, z[-1] + 1); az.set_aspect("equal")
-    az.set_title("Detalle: zapatas a Df = 2.30 m, excavación sin contacto lateral, pedestales", fontsize=9, loc="left")
+    az.set_title("Detalle: zapatas a Df = 2.40 m, excavación sin contacto lateral, pedestales", fontsize=9, loc="left")
     for k, f in enumerate(filas): az.text(f["s"], -S["Df"] - 1.0 - 1.6 * (k % 2), f"B = {f['B']:.2f} m", ha="center", fontsize=7, va="top",
                                           bbox=dict(fc="white", ec="none", pad=0.6))
     # calibración: rigidez de cada fila en el continuo (cargadas todas a la vez = efecto de grupo) / fórmulas 3D

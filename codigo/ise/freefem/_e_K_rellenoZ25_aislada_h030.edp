@@ -1,0 +1,47 @@
+// Rigidez estática 3D de las 16 zapatas (6 GDL c/u) sobre el estrato de 30 m (base rígida, bordes con rodillos).
+// Modos rígidos unitarios impuestos en el fondo de cada excavación; K_ij = U_j' A0 U_i (producto energético).
+
+load "gmsh"
+load "MUMPS_seq"
+include "_r_K_rellenoZ25_aislada_h030.idp"     // archivo de malla, salida, parámetros del suelo, centros de zapata
+mesh3 Th = gmshload3(archivo);
+cout << "nv = " << Th.nv << "  nt = " << Th.nt << endl;
+real mu = Ey/(2*(1+nu)), lam = Ey*nu/((1+nu)*(1-2*nu));
+fespace Ph0(Th, P0); Ph0 fr = (region == 2) ? rG : 1.0;    // región 2 = relleno compactado (G_relleno = rG G)
+fespace Vh(Th, [P2, P2, P2]);
+macro e3(u,v,w) [dx(u), dy(v), dz(w), (dy(u)+dx(v))/sqrt(2.), (dz(u)+dx(w))/sqrt(2.), (dz(v)+dy(w))/sqrt(2.)] //
+macro d3(u,v,w) (dx(u)+dy(v)+dz(w)) //
+Vh [u, v, w], [a, b, c];
+varf ka([u, v, w], [a, b, c]) = int3d(Th)(fr*(lam*d3(u,v,w)*d3(a,b,c) + 2*mu*e3(u,v,w)'*e3(a,b,c)));
+// lab 1 base fija; 2 caras x=cte (ux=0); 4 caras y=cte (uy=0); 100+k fondos de zapata
+varf kb([u, v, w], [a, b, c]) = int3d(Th)(fr*(lam*d3(u,v,w)*d3(a,b,c) + 2*mu*e3(u,v,w)'*e3(a,b,c)))
+      + on(1, u=0, v=0, w=0) + on(2, u=0) + on(4, v=0) + on(100, u=0, v=0, w=0);
+matrix A0 = ka(Vh, Vh);
+matrix A = kb(Vh, Vh, solver=sparsesolver);
+cout << "ndof = " << Vh.ndof << endl;
+int nm = 6*nz;
+Vh[int] [U, V, W](nm);
+for (int m = 0; m < nm; m++) {
+  int k = m/6, cc = m%6; real xc = XC[k], yc = YC[k], zc = -Df;
+  // movimiento de cuerpo rígido completo respecto de (xc, yc, zc)
+  func gx = (cc==0) ? 1. : ((cc==4) ? (z-zc) : ((cc==5) ? -(y-yc) : 0.));
+  func gy = (cc==1) ? 1. : ((cc==3) ? -(z-zc) : ((cc==5) ? (x-xc) : 0.));
+  func gz = (cc==2) ? 1. : ((cc==3) ? (y-yc) : ((cc==4) ? -(x-xc) : 0.));
+  // solo el fondo k recibe el modo; el resto de fondos queda fijo
+  varf bc([u, v, w], [a, b, c]) = on(1, u=0, v=0, w=0) + on(2, u=0) + on(4, v=0) + on(100, u=0, v=0, w=0)
+                                 + on(100 + k, u=gx, v=gy, w=gz);
+  real[int] rhs = bc(0, Vh);
+  U[m][] = A^-1*rhs;
+  if (m % 12 == 0) cout << "modo " << m << endl;
+}
+ofstream fo(salida);
+for (int i = 0; i < nm; i++) { real[int] r = A0*U[i][]; for (int j = 0; j < nm; j++) fo << r'*U[j][] << " "; fo << endl; }
+// campo para figura: desplazamiento vertical del modo de grupo (todas las zapatas UZ = 1)
+{
+  fespace Ph(Th, P1);
+  Vh [gu, gv, gw] = [0, 0, 0];
+  for (int k = 0; k < nz; k++) { gu[] += U[6*k+1][]; }   // traslación Y de todas
+  Ph puy = gv, pux = gu, puz = gw;
+  ofstream fc(salida + ".campoY");
+  for (int iv = 0; iv < Th.nv; iv++) fc << Th(iv).x << " " << Th(iv).y << " " << Th(iv).z << " " << pux[][iv] << " " << puy[][iv] << " " << puz[][iv] << endl;
+}

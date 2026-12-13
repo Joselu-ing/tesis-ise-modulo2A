@@ -11,7 +11,7 @@ Modelo:
   - Borde inferior: base flexible de Lysmer y Kuhlemeyer (amortiguadores ρr·Vs,r·A y ρr·Vp,r·A) con la señal de
     entrada como fuerza F = ρr·Vs,r·A·v_aflorante(t) (Joyner y Chen, 1975): la roca absorbe las ondas que bajan.
   - Bordes laterales periódicos (nudos izquierdo y derecho atados): columna de campo libre para ondas S verticales.
-  - Zapatas rígidas a Df = 2.30 m; excavación sin relleno colaborante (sin contacto lateral, d = 0, igual que en los
+  - Zapatas rígidas a Df = 2.40 m; excavación sin relleno colaborante (sin contacto lateral, d = 0, igual que en los
     resortes); pedestal rígido de la zapata al arranque de la columna.
   - En 2D cada fila de zapatas (misma coordenada en la dirección de análisis) es una zapata corrida; el espesor de
     la rebanada de suelo (espesor equivalente t_eq) se calibra para que la rigidez vertical del grupo de zapatas
@@ -29,7 +29,7 @@ g = 9.80665
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 # ------------------------------------------------------------------ propiedades
-SUELO_C = dict(Vs0=196.0, gamma=1.65, nu=0.30, G_G0=0.80, xi=0.03, H=30.0, Df=2.30,
+SUELO_C = dict(Vs0=196.0, gamma=1.65, nu=0.30, G_G0=0.80, xi=0.03, H=30.0, Df=2.40,
                Vs_r=760.0, gamma_r=2.20, nu_r=0.25, hz=0.60)
 
 def props(s=SUELO_C):

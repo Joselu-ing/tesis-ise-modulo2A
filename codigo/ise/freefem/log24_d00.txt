@@ -1,0 +1,5 @@
+OK m3d/K_aislada_D00_h030.txt 9s
+OK m3d/K_aislada_D00_h020.txt 13s
+OK m3d/K_aislada_D00_h014.txt 16s
+OK m3d/K_aislada_D00_h010.txt 26s
+Process 0 Terminating

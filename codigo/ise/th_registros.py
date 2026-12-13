@@ -14,7 +14,7 @@ AQ = os.path.dirname(os.path.abspath(__file__))
 # DE va primero: los trabajadores corren los casos en este orden.
 # resortes-fim: resortes con el mismo filtro cinemático que ff3d; ff3d-vacio / ff3d-relleno: cimentación 3D sin relleno
 # y con relleno de rigidez G (el caso base ff3d usa relleno 0.5G).
-MODELOS = {"DE": ["empotrado", "resortes", "ff3d", "resortes-fim", "ff3d-vacio", "ff3d-relleno",
+MODELOS = {"DE": ["empotrado", "resortes", "resortes-d60", "ff3d", "resortes-fim", "ff3d-vacio", "ff3d-relleno",
                   "ff3d_E12", "sens-Vs-20", "sens-Vs+20"],
            "NORMA": ["ff3d", "ff3d_E12", "ff3d_E1", "ff3d_E123"]}
 U_NIVEL = {"DE": 1.0, "NORMA": 1.5}
@@ -47,6 +47,10 @@ def correr(carpeta, c):
     variante3d, fim = "relleno50", True
     if mod in ("ff3d-vacio", "ff3d-relleno"):
         variante3d = mod.split("-")[1]; mod = "ff3d"
+    import pushover2d as _P2
+    d_lat0 = _P2.SUELO.get("d_lateral", 0.0)
+    if mod == "resortes-d60":                         # resortes ASCE 41-23 con contacto lateral d = 0.60 m (sin FIM)
+        mod = "resortes"; _P2.SUELO["d_lateral"] = 0.60
     if mod == "resortes-fim":
         mod = "resortes"; fim_resortes = True
     else:
@@ -63,7 +67,7 @@ def correr(carpeta, c):
         else:
             F.desactivar(); r = D.th_estructura(n, mod, F.filtrar_fim(acc, D.DT_S) if fim_resortes else acc)
         if r["ok"]: break
-    D.DT = 0.01
+    D.DT = 0.01; _P2.SUELO["d_lateral"] = d_lat0
     E.REFUERZO.clear()
     u = r["u"]; dr, de = D.derivas(r)
     res = dict(caso=list(c), ok=bool(r["ok"]), T=[float(x) for x in r["T"]], u=float(abs(u[:, -1]).max()),

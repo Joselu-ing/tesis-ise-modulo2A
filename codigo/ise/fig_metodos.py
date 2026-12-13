@@ -161,11 +161,11 @@ def ejemplo_separado(tag="ff3d_3N", s="DE"):
     # ASCE 41-23
     fig, x = plt.subplots(figsize=(6.2, 4.4)); cv = R["curva"][: R["iu"] + 1]; bl = R["bil"]; dy = bl["Vy"] / bl["Ke"]
     x.plot(cv[:, 0] * 100, cv[:, 1], color=C_CAP, lw=2.2, label="curva de capacidad (pushover)")
-    x.plot([0, dy * 100, bl["du"] * 100], [0, bl["Vy"], cv[-1, 1]], color=C_S, ls="--", lw=1.3, label="bilineal (K_e secante al 0.6 V_y)")
-    x.plot([0, 0.6 * bl["Vy"] / c["k0"] * 100], [0, 0.6 * bl["Vy"]], color="#6b6b66", lw=0.9, ls=":", label="rigidez elástica inicial K_i")
-    x.plot(dy * 100, bl["Vy"], "s", color=C_S, ms=6); x.annotate(f"V_y = {bl['Vy']:.0f} tf", (dy * 100, bl["Vy"]), xytext=(-25, 10), textcoords="offset points", fontsize=8, color=C_S)
+    x.plot([0, dy * 100, bl["du"] * 100], [0, bl["Vy"], cv[-1, 1]], color=C_S, ls="--", lw=1.3, label=r"bilineal ($K_e$ secante a $0.6\,V_y$)")
+    x.plot([0, 0.6 * bl["Vy"] / c["k0"] * 100], [0, 0.6 * bl["Vy"]], color="#6b6b66", lw=0.9, ls=":", label=r"rigidez elástica inicial $K_i$")
+    x.plot(dy * 100, bl["Vy"], "s", color=C_S, ms=6); x.annotate(f"$V_y$ = {bl['Vy']:.0f} tf", (dy * 100, bl["Vy"]), xytext=(-25, 10), textcoords="offset points", fontsize=8, color=C_S)
     x.axvline(c["droof"] * 100, color=C_S, lw=1.0, ls="-."); x.plot(c["droof"] * 100, c["V"], "o", color=C_S, ms=10, mec="k", zorder=5)
-    x.annotate(f"desplazamiento objetivo\nδ_t = {c['droof']*100:.1f} cm, V = {c['V']:.0f} tf", (c["droof"] * 100, c["V"]), xytext=(15, -50), textcoords="offset points", fontsize=8,
+    x.annotate(f"desplazamiento objetivo\n$\\delta_t$ = {c['droof']*100:.1f} cm, V = {c['V']:.0f} tf", (c["droof"] * 100, c["V"]), xytext=(15, -50), textcoords="offset points", fontsize=8,
                arrowprops=dict(arrowstyle="-", color="#6b6b66", lw=0.7))
     x.set_xlabel("desplazamiento de techo (cm)"); x.set_ylabel("cortante basal (tf)"); x.legend(fontsize=8.5, loc="upper left"); x.set_ylim(0, cv[:, 1].max() * 1.12)
     fin(fig, f"fig_metodo_asce41_{tag}_{s}")

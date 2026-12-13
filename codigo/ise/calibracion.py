@@ -124,12 +124,15 @@ SEC_MPHI = [
     ("C3 (30×75) nivel 1, eje 14", col("CR(30X75)", 1), N3["14|Story1"]),
     ("Viga V-103 (30×60), apoyo (−)", vig("Y_BDE", "apoyo", 0.60, True), 0.0),
     ("Viga V-103 (30×60), centro (+)", vig("Y_BDE", "centro", 0.60, False), 0.0),
+    ("Viga longitudinal (30×50), apoyo (−)", vig("X", "apoyo", 0.50, True), 0.0),
+    ("Viga longitudinal (30×50), centro (+)", vig("X", "centro", 0.50, False), 0.0),
 ]
 fig, ax = plt.subplots(figsize=(16 / 2.54, 8 / 2.54)); cal["mphi"] = {}
-for (nom, f, N), c in zip(SEC_MPHI, cols):
+cols_m = list(cols) + ["#56B4E9", "0.25"]
+for (nom, f, N), c in zip(SEC_MPHI, cols_m):
     mp, eu, m = mphi(f, N)
     eu = eu or len(mp) - 1
-    ax.plot(mp[:eu + 1, 0], mp[:eu + 1, 1], color=c, lw=1.6, label=f"{nom} (N = {N:.0f} tf)")
+    ax.plot(mp[:eu + 1, 0], mp[:eu + 1, 1], color=c, lw=1.6, ls="--" if "30×50" in nom else "-", label=f"{nom} (N = {N:.0f} tf)")
     ax.plot(mp[eu, 0], mp[eu, 1], "x", color=c, ms=6)
     # fluencia efectiva (Priestley et al., 2007): primera fluencia escalada a Mn
     cal["mphi"][nom] = dict(N=N, Mmax=float(mp[:eu + 1, 1].max()), phi_u=float(mp[eu, 0]), h=m["h"])

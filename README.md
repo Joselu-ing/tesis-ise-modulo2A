@@ -139,6 +139,36 @@ bilineal elastoplástica que pasa por el punto de prueba. Se eliminaron las corr
 `res_ise/*_old`) y los archivos de registro. El anexo D de la tesis incluye el inventario de qué archivo produce cada
 figura y cada tabla.
 
+## 9. Actualización de diciembre de 2026: $D_f$ = 2.40 m y módulo de elasticidad esperado
+
+Todos los análisis se repitieron con la profundidad de desplante de 2.40 m y, en los modelos no lineales, con el
+módulo de elasticidad esperado $E_{cE} = 15\,000\sqrt{f'_{ce}} = 15\,000\sqrt{315}$ kg/cm² (ASCE/SEI 41-23). El modelo
+lineal de la Norma E.030 conserva $E_c = 15\,000\sqrt{210}$ kg/cm². Los resultados guardados de este anexo
+corresponden a esa versión de la tesis.
+
+| Cambio o análisis nuevo | Script(s) | Carpeta |
+|---|---|---|
+| Profundidad de desplante 2.40 m y $E_{cE}$ en los modelos no lineales | `edificio2d.py`, `pushover2d.py`; hoja *Suelo* de los ejemplos de `sismo_ise` | `ise/`, `sismo_ise/` |
+| Recalibración del espesor equivalente del medio continuo ($t_{eq}$ = 29.3 m) | `ise_continuo.py` | `ise/` (`ise_calibracion_Y.json`) |
+| Resistencias mínimas (×0.75) y patrón de cargas uniforme | `_po_minunif.py` | `ise/` (`res2d_minunif/`) |
+| Resistencias máximas (×1.25) | `_po_max.py` | `ise/` (`res2d_max/`) |
+| Módulo de corte reducido $G/G_0$ = 0.60 | `_po_gg060.py` | `ise/` (`res2d_gg060/`) |
+| Resortes con contacto lateral ($d$ = 0.60 m) | `_po_d60.py` | `ise/` |
+| Tablas de los tres métodos por sismo (Figura 4.38) | `fig_metodos_tablas.py` | `ise/` |
+| Rótulas concentradas con el formato de las figuras de fibras (Figuras 4.10 y 4.11) | `etabs_deformada_v2.py` | `ise/` |
+| Verificación lineal E.030 del encamisado (E1, E12, E123) | `encam/gen.py`, `encam/run.py` | `run_s2/` |
+| Referencia de validación de `sismo_ise` con los resultados actuales | `validacion/crear_referencia_etapas23.py` | `sismo_ise/` |
+
+Estilo de las figuras: `estilo_div/` combina el estilo común con la división en paneles, y `solo_color/` cambia solo
+los colores (azul oscuro y rojo oscuro) sin modificar tipografía, tamaño ni composición. En la tesis se usó el estilo
+original con los colores nuevos únicamente en las Figuras 3.9 a 3.12, 3.14, 3.15, 3.21, 4.1, 4.4 a 4.7, 4.12, 4.14
+y 4.28. Ejemplo:
+
+```bash
+cd codigo/run_s2
+FIG_SIN_ESTILO=1 PYTHONPATH=../solo_color python figuras_cap3.py
+```
+
 ## Planos del expediente
 
 La carpeta `planos_expediente/` contiene las láminas estructurales E-02-01 (cimentación), E-02-02 (columnas),

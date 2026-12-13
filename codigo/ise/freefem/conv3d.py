@@ -13,7 +13,7 @@ def richardson(hs, ks):
     c = (k2 - k3) / (h2 ** p - h3 ** p); return k3 - c * h3 ** p, p
 def resultados():
     out = {}
-    for D, hs in ((0.0, [0.30, 0.20, 0.14, 0.10]), (2.3, [0.60, 0.50, 0.40, 0.30, 0.20, 0.14, 0.10])):
+    for D, hs in ((0.0, [0.30, 0.20, 0.14, 0.10]), (2.4, [0.60, 0.50, 0.40, 0.30, 0.20, 0.14, 0.10])):
         Ks = np.array([diag(f"aislada_D{int(D*10):02d}_h{int(h*100):03d}") for h in hs])
         inf = []; ps = []
         for c in range(6):
@@ -27,15 +27,15 @@ def resultados():
     emb = [rX["kh"], rY["kh"], rY["kv"], rY["kr"], rX["kr"]]
     out["gazetas"] = dict(sup=sup, emb=emb)
     # factores de corrección de malla del modelo de grupo (por GDL) para h = 0.5 y 0.6
-    out["corr"] = {h: (np.array(out[2.3]["Kinf"]) / np.array(out[2.3]["K"][out[2.3]["h"].index(h)])).tolist() for h in (0.5, 0.6)}
+    out["corr"] = {h: (np.array(out[2.4]["Kinf"]) / np.array(out[2.4]["K"][out[2.4]["h"].index(h)])).tolist() for h in (0.5, 0.6)}
     return out
 if __name__ == "__main__":
     R = resultados(); g = R["gazetas"]
     nom = ["UX", "UY", "UZ", "RX", "RY", "RZ"]
-    for D in (0.0, 2.3):
+    for D in (0.0, 2.4):
         print("D =", D, "Kinf:", np.round(R[D]["Kinf"]), "p:", np.round(R[D]["p"], 2))
     print("Gazetas sup:", np.round(g["sup"]), " FE/Gaz:", np.round(np.array(R[0.0]["Kinf"][:5]) / g["sup"], 3))
-    print("Gazetas emb:", np.round(g["emb"]), " FE/Gaz:", np.round(np.array(R[2.3]["Kinf"][:5]) / g["emb"], 3))
-    print("FE emb/sup:", np.round(np.array(R[2.3]["Kinf"]) / np.array(R[0.0]["Kinf"]), 3), " Gaz emb/sup:", np.round(np.array(g["emb"]) / g["sup"], 3))
+    print("Gazetas emb:", np.round(g["emb"]), " FE/Gaz:", np.round(np.array(R[2.4]["Kinf"][:5]) / g["emb"], 3))
+    print("FE emb/sup:", np.round(np.array(R[2.4]["Kinf"]) / np.array(R[0.0]["Kinf"]), 3), " Gaz emb/sup:", np.round(np.array(g["emb"]) / g["sup"], 3))
     print("corr h0.5:", np.round(R["corr"][0.5], 3), " h0.6:", np.round(R["corr"][0.6], 3))
     json.dump({str(k): v for k, v in R.items()}, open(os.path.join(AQ, "conv3d.json"), "w"), indent=1)

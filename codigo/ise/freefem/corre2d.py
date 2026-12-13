@@ -9,7 +9,7 @@ def correr(lat, fr, fcampo, pref, timeout=3000):
     open(os.path.join(AQ, f"_run_{pref}.idp"), "w").write(
         f'int lat = {lat}; int nfr = {len(fr)}; real[int] fr = {fmt(fr)}; int nfc = {len(fcampo)}; '
         f'real[int] fcampo = {fmt(fcampo) if fcampo else "[0.0]"}; string pref = "{pref}";\n')
-    r = subprocess.run(["FreeFem++", "-nw", "-v", "0", ed], cwd=AQ, capture_output=True, text=True, timeout=timeout)
+    r = subprocess.run(["FreeFem++-nw", "-v", "0", ed], cwd=AQ, capture_output=True, text=True, timeout=timeout)
     print(r.stdout[-1500:], r.stderr[-1500:])
 if __name__ == "__main__":
     import numpy as np

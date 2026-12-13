@@ -14,7 +14,7 @@ VARIANTES = {"relleno50": ("m3d/rellenoZ_h050", "rellenoZ_aislada"), "relleno25"
              "relleno50_H45": ("m3d/rellenoZ_H45_h050", "rellenoZ_aislada")}
 KFAC = 1.0      # factor sobre las rigideces (sensibilidad a Vs: K ~ G ~ Vs^2)
 CFAC = 1.0      # factor sobre los amortiguadores de radiación
-GAMMA_FREEFEM = 1.71   # γ con el que se generaron las rigideces de FreeFEM (E = 13 933.2 tf/m²)
+GAMMA_FREEFEM = 1.65   # γ con el que se generaron las rigideces de FreeFEM (corrida con Df = 2.40 m, E = 13 444.3 tf/m²)
 
 def resortes3d(caso="relleno"):
     """Resortes de grupo 3D con acoplamiento h-giro: 'vacio' = excavación sin relleno (fondo de zapata a Df, d = 0 de

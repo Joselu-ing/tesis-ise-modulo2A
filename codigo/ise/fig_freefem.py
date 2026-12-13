@@ -104,7 +104,7 @@ def fig_impedancias():
         k0 = fin[key]["ind"][0]
         ax.plot(f, rl[key]["ind"][:, 0].real / k0, color=c, label=f"{lab}, bordes absorbentes")
         ax.plot(f, rp[key]["ind"][:, 0].real / k0, color=c, ls=":", lw=1.2, label=f"{lab}, bordes periódicos")
-    for fs, lab in ((1 / 0.482, "2N"), (1 / 0.590, "3N")): ax.axvline(fs, color=COL["gris"], lw=0.6, ls="--"); ax.text(fs, 0.05, lab, fontsize=7, ha="center")
+    for fs, lab in ((1 / 0.467, "2N"), (1 / 0.560, "3N")): ax.axvline(fs, color=COL["gris"], lw=0.6, ls="--"); ax.text(fs, 0.05, lab, fontsize=7, ha="center")
     ax.axvline(PP["Vs"] / (4 * S["H"]), color=COL["res"], lw=0.8); ax.text(PP["Vs"] / (4 * S["H"]) + 0.1, 0.15, "f_s = Vs/4H", fontsize=7, color=COL["res"])
     ax.set_ylim(0, 2.4); ax.set_xlim(0, 10); ax.set_xlabel("frecuencia (Hz)"); ax.set_ylabel("Re(k̃) / k estática")
     ax.set_title("(b) Rigidez dinámica de la fila 1 (deformación plana)", fontsize=9.5, loc="left"); ax.legend(fontsize=7, ncol=2, loc="upper left")
@@ -114,7 +114,7 @@ def fig_impedancias():
         nist = [D.radiacion_zapata(1.9, 1.6, "Y", fi)[bk] + S["xi"] for fi in f]
         ax.plot(f, nist, color=c, ls="--", lw=1.1, label=f"NIST 3D (Z-1) + ξ, {lab}")
     ax.axhline(S["xi"], color=COL["gris"], lw=0.7, ls=":"); ax.text(9.8, S["xi"] + 0.01, "ξ suelo = 3 %", fontsize=7, ha="right")
-    for fs in (1 / 0.482, 1 / 0.590): ax.axvline(fs, color=COL["gris"], lw=0.6, ls="--")
+    for fs in (1 / 0.467, 1 / 0.560): ax.axvline(fs, color=COL["gris"], lw=0.6, ls="--")
     ax.set_ylim(0, 0.8); ax.set_xlim(0, 10); ax.set_xlabel("frecuencia (Hz)"); ax.set_ylabel("β = Im(k̃) / 2Re(k̃)")
     ax.set_title("(c) Amortiguamiento de la cimentación: radiación 2D vs 3D", fontsize=9.5, loc="left"); ax.legend(fontsize=7, ncol=2, loc="upper right")
     ax = axs[1, 1]; cin = PD2.cinematica(dp)
@@ -122,7 +122,7 @@ def fig_impedancias():
         ax.plot(f, abs(cin[:, 3 * k] / dp["uff"]), color=CF[k], label=f"FreeFEM, fila {k+1} (|u_zap / u_cl|)")
     ax.plot(f, np.maximum(np.cos(2 * np.pi * f * S["Df"] / PP["Vs"]), 0.453), color=COL["gris"], ls="--", lw=1.1, label="NIST GCR 12-917-21: cos(2πfD/Vs)")
     ax.plot(f, abs(cin[:, 2] / dp["uff"]) * FILAS[0]["B"], color=CF[0], ls=":", lw=1.1, label="fila 1, giro cinemático θB/u_cl")
-    for fs in (1 / 0.482, 1 / 0.590): ax.axvline(fs, color=COL["gris"], lw=0.6, ls="--")
+    for fs in (1 / 0.467, 1 / 0.560): ax.axvline(fs, color=COL["gris"], lw=0.6, ls="--")
     ax.set_xlim(0, 10); ax.set_ylim(0, 1.15); ax.set_xlabel("frecuencia (Hz)"); ax.set_ylabel("función de transferencia")
     ax.set_title("(d) Interacción cinemática: movimiento de entrada de la cimentación (FIM/FFM)", fontsize=9.5, loc="left"); ax.legend(fontsize=7, loc="lower left")
     fig.tight_layout(); guardar(fig, "fig_ff_impedancias_2d")

@@ -12,7 +12,7 @@ COL = {"1": "CT_I", "2": "CT_I", "3": "CT_I", "4": "CT_I", "5": "CT_S", "6": "CT
        "9": "CL_SI", "10": "CL_II", "11": "CL_SD", "12": "CL_ID",                                  "13": "CR", "14": "CR", "15": "CR", "16": "CR"}   # alas de la L sobre los bordes
 H = 0.60; REC = 0.07; DB = 0.0159; d = H - REC - DB            # peralte efectivo medio = 0.514 m
 FC = 2100.0; FY = 42000.0; RAIZ = math.sqrt(210) * 10            # √f'c en tf/m² (kg/cm² → ×10)
-QADM = 29.8; GS = 1.65; GC = 2.4; DF = 2.30                      # qadm (tf/m²), γ suelo y concreto, desplante
+QADM = 29.8; GS = 1.65; GC = 2.4; DF = 2.40                      # qadm (tf/m²), γ suelo y concreto, desplante
 AS_M = 2.0e-4 / 0.175                                            # Ø5/8" @ 17.5 cm = 11.43 cm²/m
 MU = math.tan(math.radians(28)); FS_DESL = 1.25
 

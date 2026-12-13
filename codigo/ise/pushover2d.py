@@ -48,7 +48,7 @@ ARMADO_VIGA = {
 }
 
 SUELO = dict(Vs0=196.0, gamma=1.65,   # γ natural del EMS (corte directo Ca-01, densidad húmeda inicial; capacidad portante)
-             nu=0.30, G_G0=0.80, Df=2.30, d_lateral=0.0)
+             nu=0.30, G_G0=0.80, Df=2.40, d_lateral=0.0)
 # Zapatas (ESTRUCTURAS-02-01): (Bx, By) en m, por punto del modelo
 ZAPATA_TIPO = {"Z-1": (1.90, 1.60), "Z-2": (1.60, 1.30), "Z-3": (1.40, 1.20)}
 ZAPATA_EN = {"11": "Z-1", "5": "Z-1", "6": "Z-1", "7": "Z-1", "8": "Z-1", "12": "Z-1", "16": "Z-1G",
@@ -62,6 +62,8 @@ def datos(n_niv):
     a = txt.index("#  A. DATOS DE ENTRADA"); b = txt.index("# ---------- B2.")
     ns = {}
     exec(txt[a:b], ns)            # Parte A + funciones de propiedades (B1), sin crear el modelo
+    # Ec con la resistencia esperada f'ce = k_fc f'c (ASCE 41-23: EcE evaluado con propiedades esperadas)
+    ns["Ec"] = 15000 * math.sqrt(ns["FC"] * MAT["k_fc"]) * 10; ns["Gc"] = ns["Ec"] / (2 * (1 + ns["NU"]))
     return ns
 
 # ------------------------------------------------------------------ 2. Resortes de cimentación (ASCE 41, Fig. 8-2)
@@ -80,10 +82,21 @@ def resortes_zapata(Bx, By, direccion, s=SUELO):
     bz = 1 + 1 / 21 * D / B * (2 + 2.6 * B / L)
     bh = 1 + 0.21 * math.sqrt(D / B)
     largo_en_dir = (Bx >= By) if direccion == "X" else (By > Bx)    # ¿el lado largo va en la dirección del pórtico?
+    d = s.get("d_lateral", 0.0)
+    if d > 0:          # contacto lateral en una altura d (ASCE 41-23, Fig. 8-2)
+        h = D - d / 2
+        bx2 = 1 + 1.6 * (h * d * (B + L) / (B * L ** 2)) ** 0.4
+        by2 = 1 + 1.6 * (h * d * (B + L) / (L * B ** 2)) ** 0.4
+        bz2 = 1 + 0.32 * (d * (B + L) / (B * L)) ** (2 / 3)
+        bxx = 1 + 2.5 * d / B * (1 + 2 * d / B * (d / D) ** -0.2 * math.sqrt(B / L))
+        byy = 1 + 1.4 * (d / L) ** 0.6 * (1.5 + 3.7 * (d / L) ** 1.9 * (d / D) ** -0.6)
+    else:
+        bx2 = by2 = bz2 = bxx = byy = 1.0
     if largo_en_dir:   # empuje a lo largo de L; giro alrededor del eje corto (y)
-        kh, kr = Kx * bh, Kyy
+        kh, kr = Kx * bh * bx2, Kyy * byy
     else:              # empuje a lo largo de B; giro alrededor del eje largo (x)
-        kh, kr = Ky * bh, Kxx
+        kh, kr = Ky * bh * by2, Kxx * bxx
+    bz = bz * bz2
     return dict(kh=kh, kv=Kz * bz, kr=kr, G=G, G0=G0, Kz_sur=Kz, beta_z=bz, beta_h=bh)
 
 def zapata_de(punto):

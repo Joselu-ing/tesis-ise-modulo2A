@@ -1,0 +1,7 @@
+string archivo = "m3d/aislada_D24_h050.msh"; string salida = "m3d/K_aislada_D24_h050.txt";
+real Ey = 13444.317071, nu = 0.3, Df = 2.4;
+int nz = 1;
+real[int] XC = [0.0];
+real[int] YC = [0.0];
+int[int] LZ = [100];
+real rG = 1.0;

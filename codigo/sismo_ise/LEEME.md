@@ -97,8 +97,9 @@ Z = ejecutar.etapa3("mi_edificio.xlsx", "resultados", P)   # zapatas: resultados
 
 - **Etapa 1, Módulo 2A (2 y 3 niveles):** reproduce los resultados del código usado en la tesis con diferencia nula
   (periodos, pesos, cortantes, derivas, irregularidad torsional). Ver `validacion/validacion_etapa1.json`.
-- **Etapas 2 y 3, Módulo 2A:** pushover (8 curvas) con diferencias de 1.2 % como máximo; desplazamientos de desempeño
-  con 0.05 cm como máximo; verificación de zapatas idéntica; 127 de 128 niveles de giro iguales. Ver `validacion/validacion_etapas23.md`.
+- **Etapas 2 y 3, Módulo 2A** (versión final de la tesis: Df = 2.40 m y módulo de elasticidad esperado en los modelos no lineales):
+  pushover (8 curvas) con diferencias de 1.7 % como máximo; desplazamientos de desempeño con 0.05 cm como máximo; verificación
+  de zapatas idéntica; 127 de 128 niveles de giro iguales. Ver `validacion/validacion_etapas23.md`.
 - **Edificio de prueba de 4 pisos:** peso sísmico del piso típico 160.46 tf, igual al metrado manual; centro de rigidez en el centro
   de masa por simetría; C y k del sismo estático conforme a la E.030.
 

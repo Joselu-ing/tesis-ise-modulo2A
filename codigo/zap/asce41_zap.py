@@ -3,7 +3,7 @@ import sys, json, numpy as np
 sys.path.insert(0, "../ise"); import pushover2d as P2
 RP = json.load(open("reac_pushover.json")); J = json.load(open("../ise/res2d_hib/asce41_comparacion.json"))
 QC = 3 * 29.8                     # capacidad esperada = 3 × qadm (ASCE 41-23, 8.4.1.1), tf/m²
-H, DF, GC, GS = 0.60, 2.30, 2.4, 1.65
+H, DF, GC, GS = 0.60, 2.40, 2.4, 1.65
 res = {}
 for key, caso in (("3N_Y", "C4|Y"), ("3N_X", "C4|X"), ("2N_Y", "C2|Y"), ("2N_X", "C2|X")):
     R = RP[key]; curva = np.array(R["curva"]); d = key[-1]

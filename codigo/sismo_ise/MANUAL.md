@@ -172,18 +172,18 @@ Diámetros reconocidos: 6mm, 8mm, 3/8, 12mm, 1/2, 5/8, 3/4, 1 y 1 3/8.
 
 # 8. Validación
 
-La carpeta `validacion/` reproduce con la herramienta los resultados de la tesis (Módulo 2A, 2 y 3 niveles):
+La carpeta `validacion/` reproduce con la herramienta los resultados de la versión final de la tesis (Módulo 2A, 2 y 3 niveles; Df = 2.40 m y módulo de elasticidad esperado en los modelos no lineales). La referencia se genera con `validacion/crear_referencia_etapas23.py`:
 
 - **Etapa 1:** `validar_etapa1.py` y `verificar_instalacion.py`. Periodos, pesos, cortantes, derivas e irregularidades con error relativo menor a 10⁻⁴.
 - **Etapas 2 y 3:** `validar_etapas23.py`. El informe completo está en `validacion_etapas23.md`.
 
 | Resultado (2 y 3 niveles, con y sin ISE) | Diferencia máxima con la tesis |
 |---|---|
-| Pushover: T1, Ke, Vy, Vmax, du, μ (8 curvas) | 1.2 % (μ); T1 y Vmax ≤ 0.1 % |
+| Pushover: T1, Ke, Vy, Vmax, du, μ (8 curvas) | 1.7 % (μ); T1, Vmax y du ≤ 0.1 % |
 | Desplazamiento de desempeño, ATC-40 / FEMA 440 / ASCE 41-23 | ≤ 0.05 cm; mismo nivel de desempeño en todos los casos |
 | Zapatas: presión en servicio y con sismo, deslizamiento, posición de la resultante | 0.00 %; 16 de 16 iguales |
 | Zapatas: relación demanda/capacidad de resistencia (gravedad) | 0.5 % |
-| Giros de cabeceo frente a la Tabla 8-8 (16 zapatas × 8 casos) | 127 de 128 niveles iguales; la zapata 10 (3 niveles, X, sismo de diseño) queda en el límite: θ/θCP = 1.01 con la herramienta y 0.95 en la tesis |
+| Giros de cabeceo frente a la Tabla 8-8 (16 zapatas × 8 casos) | 127 de 128 niveles iguales; la zapata 14 (2 niveles, Y, sismo de diseño) queda en el límite: θ/θIO = 1.01 con la herramienta y 0.99 en la tesis |
 
 La pequeña diferencia viene de la carga axial de gravedad a la que se iguala el modelo 2D. La herramienta la toma del modelo 3D elástico de la etapa 1, y la tesis la tomó de un modelo 3D de fibras (hasta 6 % de diferencia por columna). Para comparar con la tesis, el ejemplo usa COMBOS_E060 = gravedad, como en la tesis.
 

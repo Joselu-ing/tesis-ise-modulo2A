@@ -150,6 +150,8 @@ def construir(n_niv, base="rigida", factor_k=1.0, suelo=None):
     ruta = os.path.join(RUTA, f"Modulo2A_{n_niv}N_autonomo.py")
     txt = open(ruta, encoding="utf-8").read()
     txt = txt.replace('ELEMENTO = "Euler-Bernoulli"', 'ELEMENTO = "Timoshenko"')
+    assert "Ec = 15000 * math.sqrt(FC) * 10" in txt
+    txt = txt.replace("Ec = 15000 * math.sqrt(FC) * 10", f"Ec = 15000 * math.sqrt(FC * {P2.MAT['k_fc']}) * 10")   # EcE (ASCE 41-23)
     # 1) función elemento no lineal: se inyecta después de la definición original
     i = txt.index("for nom, punto, piso, sec, rz in COLUMNAS:\n    abajo = NIV[NIV.index(piso) - 1]; P = PROP[sec]")
     txt = txt[:i] + INYECTADO + "\n" + txt[i:]

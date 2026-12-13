@@ -1,0 +1,7 @@
+string archivo = "m3d/rellenoZ_aislada_h020.msh"; string salida = "m3d/K_rellenoZ25_aislada_h020.txt";
+real Ey = 13444.317071, nu = 0.3, Df = 0.0;
+int nz = 1;
+real[int] XC = [4.2];
+real[int] YC = [3.0];
+int[int] LZ = [100];
+real rG = 0.25;

@@ -6,8 +6,8 @@ plt.rcParams.update({"font.family":"serif","font.serif":["TeX Gyre Termes","Time
 d=[("Cruz y Huaraca (2021)\nHuamanga, Barkan, lineal",0.33,0.33),
    ("Teymur et al. (2026)\n3 niveles, suelo blando",1,12.5),
    ("Garro (2021)\n2 niveles, muros",29,40),
-   ("Esta tesis\nmodelo 2D, resortes",26,34),
-   ("Esta tesis\nmedio continuo, Y",32,33),
+   ("Esta tesis\nmodelo 2D, resortes",29,38),
+   ("Esta tesis\nmedio continuo, Y",36,38),
    ("Romero (2024)\nsegún el modelo",2,127),
    ("Caychihua (2025)\nsuelo blando",121,121)]
 fig,ax=plt.subplots(figsize=(15/2.54,7.2/2.54))

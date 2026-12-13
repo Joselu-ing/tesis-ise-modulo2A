@@ -6,8 +6,8 @@
  "H": 30.0,
  "Df": 0.0,
  "hz": 0.5,
- "nodos": 6863,
- "tets": 31120,
+ "nodos": 6950,
+ "tets": 31632,
  "zap": [
   {
    "tipo": "Z-1",
@@ -234,5 +234,7 @@
    "yf": 10.98
   }
  ],
- "relleno": true
+ "relleno": true,
+ "zona_relleno": false,
+ "n_vol_relleno": 0
 }
