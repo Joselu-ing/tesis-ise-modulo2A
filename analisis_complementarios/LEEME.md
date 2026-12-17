@@ -1,6 +1,6 @@
 # Análisis complementarios
 
-Scripts de los análisis agregados en la revisión: verificación por cortante, figuras de rótulas
+Verificaciones complementarias: verificación por cortante, figuras de rótulas
 (2 y 3 niveles) y de cortante, y perfil de suelo estratificado. Todas las rutas son relativas a
 esta carpeta: funcionan en cualquier computadora con la estructura del anexo digital
 (`codigo/sismo_ise` y `codigo/ise`) y las dependencias de `codigo/sismo_ise/requirements.txt`.

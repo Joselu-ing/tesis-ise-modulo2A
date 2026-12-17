@@ -10,11 +10,11 @@ GRUPOS = [
     ("Modelos 3D, análisis E.030 y verificación con ETABS", ["codigo/run_s2"], ["codigo/run_s2/encam/gen.py", "codigo/run_s2/encam/run.py"]),
     ("Armado de los planos del expediente", ["codigo/acero"], []),
     ("Interacción suelo–estructura, pushover, desempeño y tiempo-historia", ["codigo/ise", "codigo/ise/opensees", "codigo/ise/freefem", "codigo/ise/res_ise"], []),
-    ("Zapatas y cabeceo", ["codigo/zap"], ["codigo/zap_run.sh", "codigo/zap_run2.sh"]),
+    ("Zapatas y cabeceo", ["codigo/zap"], []),
     ("Modelos del suelo en FreeFEM", ["codigo/FreeFEM/2D", "codigo/FreeFEM/3D", "codigo/FreeFEM/generadores_malla"], []),
     ("Herramienta general sismo\\_ise", ["codigo/sismo_ise/sismo_ise", "codigo/sismo_ise/validacion"], []),
     ("Análisis complementarios", ["analisis_complementarios"], []),
-    ("Estilo y regeneración de las figuras", ["codigo/estilo", "codigo/dividir", "codigo/estilo_div", "codigo/solo_color"], ["codigo/generar_codigo_pdf.py"]),
+    ("Estilo y regeneración de las figuras", ["codigo/estilo", "codigo/estilo/paneles", "codigo/estilo/dividir", "codigo/estilo/solo_color"], ["codigo/generar_codigo_pdf.py"]),
 ]
 def esc(s): return s.replace("\\", "/").replace("_", "\\_").replace("#", "\\#").replace("&", "\\&")
 def lenguaje(f): return {".py": "Python", ".sh": "bash"}.get(os.path.splitext(f)[1], "C")

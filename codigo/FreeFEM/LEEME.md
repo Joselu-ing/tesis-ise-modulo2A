@@ -44,7 +44,7 @@ Estos son los códigos FreeFEM con los que se calcularon las rigideces e impedan
 - `din_per_frec.txt`: una línea por frecuencia con `f`, el campo libre (u, w; parte real e imaginaria), la matriz K 9×9 compleja (real, imag) y las fuerzas de arrastre R.
 - `K3d_*.txt`: la matriz 96×96 de rigidez 3D.
 
-**Rigidez de la rebanada 2D.** El modelo 2D da la rigidez de una rebanada de 1 m de espesor. En la tesis se multiplicó por el espesor equivalente calibrado, t_eq = 29.0 m (sección del medio continuo).
+**Rigidez de la rebanada 2D.** El modelo 2D da la rigidez de una rebanada de 1 m de espesor. En la tesis se multiplicó por el espesor equivalente calibrado, t_eq = 29.3 m (sección del medio continuo).
 
 ## 5. Qué cambiar para otro edificio
 
@@ -52,4 +52,4 @@ Estos son los códigos FreeFEM con los que se calcularon las rigideces e impedan
 - **Geometría 2D:** el polígono `PX`, `PY`, las posiciones `sF` y los anchos `BF` de las filas, y el número de segmentos `NN`. `generadores_malla/geom2d.py` arma estas listas.
 - **Geometría 3D:** regenere la malla con `malla3d.py` o `malla3d_relleno.py` (requiere `pip install gmsh`). Después actualice `XC`, `YC` y `LZ` en `run3d.idp` con el `.json` que se genera junto a la malla.
 
-**Nota:** el 2D estático se verificó aquí con FreeFEM 4.13. Da K_uu = 9082 tf/m por metro para la fila 1. El 3D y el dinámico se probaron hasta el arranque del cálculo.
+**Nota:** con FreeFEM 4.13, el modelo 2D estático da K_uu = 9082 tf/m por metro para la fila 1.
